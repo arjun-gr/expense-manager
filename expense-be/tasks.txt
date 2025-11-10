@@ -1,0 +1,16 @@
+# tasks
+1 - users signup and sign in flow
+2 - let user add their banks and total amount
+3 - let users add categories 
+
+#add expense
+1 - allow users to add expense 
+2 - allow users to add expense and also make it compulsory to add category
+3 - add the transaction into the transaction table
+4 - dont allow amount greater than the actual bank balance
+
+# expense calculations
+1 - if credited then do total of it to find the total deposited amount in bank
+2 - if debited transaction sum all to find how much is debited
+3 - to find remaining do the simple math
+

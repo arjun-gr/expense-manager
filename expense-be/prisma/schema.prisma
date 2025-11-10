@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+   output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Users {
+  id Int @id @default(autoincrement())
+  email String @unique
+  password String
+  role String? @default("user")
+  banks Banks[]
+  categories Categories[]
+  transactions Transactions[]
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Banks {
+  id Int @id @default(autoincrement())
+  name String
+  opening_balance Float @default(0)
+  users Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id Int
+  transactions Transactions[]
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Categories {
+  id Int @id @default(autoincrement())
+  name String
+  users Users @relation(fields: [user_id], references:[id], onDelete: Cascade)
+  user_id Int
+  transactions Transactions[]
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@unique([name, user_id])
+  @@index([user_id, name])
+}
+
+model Transactions {
+  id Int @id @default(autoincrement())
+  bank Banks @relation(fields: [bank_id], references: [id], onDelete: Cascade)
+  bank_id Int
+
+  type TransactionType
+  amount Float
+  category Categories? @relation(fields: [category_id], references: [id])
+  category_id Int?
+  description String?
+
+  users Users @relation(fields: [user_id], references: [id])
+  user_id Int
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+
+enum TransactionType {
+  credit
+  debit
+}
